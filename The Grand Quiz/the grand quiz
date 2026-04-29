@@ -1,0 +1,556 @@
+
+# Another Senior high school project. This one is notable because I recreated typing in turtle.
+# It was tedious, and there was most likely a better way to do it, but I was determined to do it myself. 
+
+import turtle as trtl
+import random as rand
+wn = trtl.Screen()
+# note: there were 3 other planned questions, hence the names of the variables being weird. path three is q1-q2, path 5 is 2 to 3. q3 is supposed to be q2, the og q2 is the right answer path. q6 is q3. same thing.
+wn.bgpic("quizbg.gif")
+
+quiz_master = trtl.Turtle()
+trtl.addshape("Quizmaster.gif")
+quiz_master.shape("Quizmaster.gif")
+quiz_master.penup()
+quiz_master.hideturtle()
+quiz_master.goto(-500,0)
+
+number_writer = trtl.Turtle()
+number_writer.hideturtle()
+number_writer.penup()
+number_writer.goto(-250, 90)
+
+fog = trtl.Turtle()
+fog.hideturtle()
+fog.penup()
+fog.speed(0)
+
+typer = trtl.Turtle()
+typer.hideturtle()
+typer.penup()
+typer.goto(-200, -100)
+
+prize = trtl.Turtle()
+prize.hideturtle()
+prize.penup()
+prize.goto(-500,0)
+prize.shape("turtle")
+prize.color("green")
+
+font_setup = "arial", 20, "normal"
+
+speech = trtl.Turtle()
+speech.hideturtle()
+speech.penup()
+speech.goto(-250, 175)
+speech.write("Click to start", font=font_setup)
+
+typed_answer = False
+number_answer = False
+quiz_move = True
+num_question = 0
+
+def question1(x,y):
+    global number_answer
+    global num_question
+    speech.clear()
+    speech.write("alright first question:\nwhat is the name of this class?", font=font_setup)
+    number_writer.write("1) AP calculus   2) AP comp sci \n3) code class   4) i cant remember", font=font_setup)
+    number_answer = True
+    num_question = 1
+
+
+def start_5(x,y):
+    global quiz_move
+    quiz_move = False
+    quiz_master.goto(0,0)
+    quiz_master.speed(1)
+    speech.clear()
+    speech.write("oh, sorry. I'm just getting excited.\nalright, onto the first question.", font=font_setup)
+    wn.onclick(question1)
+    
+
+def start_4(x,y):
+    speech.clear()
+    speech.write("and i will be telling you\nall the questions throughout this\n wacky adventure!", font=font_setup)
+    angle = 0
+    quiz_master.speed(0)
+    while quiz_move == True:
+        quiz_master.setheading(-angle)
+        quiz_master.forward(3)
+        angle = angle + 5
+        wn.onclick(start_5)
+
+def start_3(x,y):
+    speech.clear()
+    speech.write("get them wrong, and...\nwell we don't need to worry about that", font=font_setup)
+    wn.onclick(start_4)
+
+def start_2(x,y):
+    speech.clear()
+    speech.write("there will be a series of three questions, \nget one right, and you win!", font=font_setup)
+    wn.onclick(start_3)
+
+def start_1(x,y):
+    speech.clear()
+    speech.write("if you haven't noticed yet, \n this is a quiz game!", font=font_setup)
+    wn.onclick(start_2)
+
+def start_the_program(x,y):
+    speech.clear()
+    quiz_master.showturtle()
+    quiz_master.goto(0,0)
+    speech.write("hello there! my name is \ndoodle, and i will be your \nquiz master! (click to continue)", font=font_setup)
+    wn.onclick(start_1)
+wn.onclick(start_the_program)
+
+
+
+"""
+true = True
+def setTrue(x,y):
+    global true
+    true = False 
+    return true
+while true == True:
+    quiz_master.forward(50)
+    quiz_master.right(180)
+    wn.onclick(setTrue)
+"""
+
+##########################
+# answer setup
+num_letter = 1
+let_1 = ""
+let_2 = ""
+let_3 = ""
+let_4 = ""
+let_5 = ""
+let_6 = ""
+let_7 = ""
+let_8 = ""
+let_9 = ""
+let_10 = ""
+let_11 = ""
+let_12 = ""
+let_13 = ""
+###########################
+# answer store and check
+def store_letter(letter, space, q_num):
+    global let_1
+    global let_2
+    global let_3
+    global let_4
+    global let_5
+    global let_6
+    global let_7
+    global let_8
+    global let_9
+    global let_10
+    global let_11
+    global let_12
+    global let_13
+    global num_letter
+    global num_question
+    if num_question == 7:
+        The_Fog()
+
+    if letter == " ":
+        typer.forward(space)
+    else:
+        typer.write(letter, font=font_setup)
+        typer.forward(space)
+    if num_letter == 1:
+        let_1 = letter
+    elif num_letter == 2:
+        let_2 = letter
+    elif num_letter == 3:
+        let_3 = letter
+    elif num_letter == 4:
+        let_4 = letter
+    elif num_letter == 5:
+        let_5 = letter
+    elif num_letter == 5 and q_num == 2:
+        check_answerT(let_1,let_2,let_3,let_4,let_5,let_6,let_7,let_8,let_9,let_10,let_11,let_12,let_13,q_num)
+    elif num_letter == 6:
+        let_6 = letter
+    elif num_letter == 7:
+        let_7 = letter
+    elif num_letter == 8:
+        let_8 = letter
+    elif num_letter == 9:
+        let_9 = letter
+    elif num_letter == 9 and q_num == 5:
+        check_answerT(let_1,let_2,let_3,let_4,let_5,let_6,let_7,let_8,let_9,let_10,let_11,let_12,let_13,q_num)
+    elif num_letter == 10:
+        let_10 = letter
+    elif num_letter == 11:
+        let_11 = letter
+    elif num_letter == 12:
+        let_12 = letter
+    elif num_letter == 13:
+        let_13 = letter
+        check_answerT(let_1,let_2,let_3,let_4,let_5,let_6,let_7,let_8,let_9,let_10,let_11,let_12,let_13,q_num)
+    num_letter = num_letter + 1
+
+def check_answerT(let1,let2,let3,let4,let5,let6,let7,let8,let9,let10,let11,let12,let13,q_num):
+    global let_1
+    global let_2
+    global let_3
+    global let_4
+    global let_5
+    global let_6
+    global let_7
+    global let_8
+    global let_9
+    global let_10
+    global let_11
+    global let_12
+    global let_13
+    global num_letter
+
+    if q_num == 2:
+        answer = "aidan"
+    elif q_num == 3:
+        answer = "sagittarius a"
+    elif q_num == 5:
+        answer == "terraria"
+
+    if let1+let2+let3+let4+let5+let6+let7+let8+let9+let10+let11+let12+let13 == answer:
+        num_letter = 1
+        let_1 = ""
+        let_2 = ""
+        let_3 = ""
+        let_4 = ""
+        let_5 = ""
+        let_6 = ""
+        let_7 = ""
+        let_8 = ""
+        let_9 = ""
+        let_10 = ""
+        let_11 = ""
+        let_12 = ""
+        let_13 = ""
+        typer.clear()
+        path_take(q_num,True)
+    else:
+        typer.clear()
+        path_take(q_num,False)
+###############################################################################
+# path setup
+
+def The_Fog():
+    speech.clear()
+    typer.clear()
+    number_writer.clear()
+    speech.write("the fog is coming", font=font_setup)
+    while True:
+        x = rand.randint(-500,500)
+        y = rand.randint(-500,500)
+        fog.goto(x,y)
+        fog.write("the fog is coming", font=font_setup)
+        
+
+def path_2q(x,y):
+    global typed_answer
+    global num_question
+    speech.clear()
+    speech.write("second question:\nwhat is the name of the black hole\nthat resides in the center\nof the galaxy?\n hint: you can type!", font=font_setup)
+    typed_answer = True
+    num_question = 3
+
+def path_2_2(x,y):
+    speech.clear()
+    speech.write("uhhh... well onto the next question.\nplease get this one right.", font=font_setup)
+    wn.onclick(path_2q)
+
+
+def path_2():
+    speech.clear()
+    number_writer.clear()
+    speech.write("Wait, what? How did you get that wrong????", font=font_setup)
+    wn.onclick(path_2_2)
+
+def path_5q(x,y):
+    global number_answer
+    global num_question
+    speech.clear()
+    speech.write("last question:\nis the sky blue?", font=font_setup)
+    number_writer.write("1) yes   2) no \n3) i give up   4) i give up", font=font_setup)
+    number_answer = True
+    num_question = 6
+
+def  path_5_2(x,y):
+    speech.clear()
+    speech.write("Fine. i will give you\nan easier one. you can't\nget it wrong.", font=font_setup)
+    wn.onclick(path_5q)
+
+def path_5():
+    speech.clear()
+    number_writer.clear()
+    speech.write("oh no. this can't be.", font=font_setup)
+    wn.onclick(path_5_2)
+
+def Bending_q(x,y):
+    global number_answer
+    global num_question
+    global typed_answer
+    typed_answer = True
+    number_answer = True
+    num_question = 7
+    speech.clear()
+    number_writer.clear()
+    speech.write("what is coming?", font=font_setup)
+
+def Bending_2(x,y):
+    speech.clear()
+    number_writer.clear()
+    speech.write("that's it.", font=font_setup)
+    wn.onclick(Bending_q)
+
+def bad_ending():
+    speech.clear()
+    number_writer.clear()
+    speech.write("alright", font=font_setup)
+    wn.onclick(Bending_2)
+
+def the_end(x,y):
+    speech.clear()
+    quiz_master.hideturtle()
+    prize.hideturtle()
+    speech.write("The End!\nthanks for playing the demo!")
+
+def Gending_2(x,y):
+    speech.clear()
+    speech.write("A turtle from the pet store!\ntake good care of it alright?", font=font_setup)
+    prize.showturtle()
+    prize.goto(-20,0)
+    wn.onclick(the_end)
+
+def good_ending():
+    speech.clear()
+    number_writer.clear()
+    typer.clear()
+    speech.write("YOU WON! your prize is...", font=font_setup)
+    wn.onclick(Gending_2)
+
+
+################################################################################
+# check number answer
+
+def path_take(q_num, validity):
+    global typed_answer
+    typed_answer = False
+    if q_num == 1:
+        if validity == True:
+            good_ending()
+        else:
+            path_2()
+    elif q_num == 2:
+        if validity == True:
+            print("path_3")
+        else:
+            print("path_4")
+    elif q_num == 3:
+        if validity == True:
+            good_ending()
+        else:
+            path_5()
+    elif q_num == 4:
+        if validity == True:
+            print("ending_1")
+        else:
+            print("ending_2")
+    elif q_num == 5:
+        if validity == True:
+            print("ending_2")
+        else:
+            print("ending_3")
+    elif q_num == 6:
+        if validity == True:
+            good_ending()
+        else:
+            bad_ending()
+    
+
+
+
+
+
+def check_answerN(q_num,ans_num):
+    global number_answer
+    number_answer = False
+    if q_num == 1:
+        if ans_num == 2:
+            path_take(1,True)
+        else:
+            path_take(1,False)
+    elif q_num == 4:
+        if ans_num == 4:
+            path_take(4,True)
+        else:
+            path_take(4,False)
+    elif q_num == 6:
+        if ans_num == 1:
+            path_take(6,True)
+        else:
+            path_take(6,False)
+    elif q_num == 7:
+        The_Fog()
+
+
+
+################################################################################
+### typing code
+def typeq():
+    if typed_answer == True:
+        store_letter("q",16,num_question)
+def typew():
+    if typed_answer == True:
+        store_letter("w",16,num_question)
+def typee():
+    if typed_answer == True:
+        store_letter("e",16,num_question)
+def typeR():
+    if typed_answer == True:
+        store_letter("r",12,num_question)
+def typet():
+    if typed_answer == True:
+        store_letter("t",10,num_question)
+def typey():
+    if typed_answer == True:
+        store_letter("y",16,num_question)
+def typeu():
+    if typed_answer == True:
+        store_letter("u",16,num_question)
+def typei():
+    if typed_answer == True:
+        store_letter("i",8,num_question)
+def typeo():
+    if typed_answer == True:
+        store_letter("o",16,num_question)
+def typep():
+    if typed_answer == True:
+        store_letter("p",16,num_question)
+def typea():
+    if typed_answer == True:
+        store_letter("a",16,num_question)
+def types():
+    if typed_answer == True:
+        store_letter("s",16,num_question)
+def typed():
+    if typed_answer == True:
+        store_letter("d",16,num_question)
+def typef():
+    if typed_answer == True:
+        store_letter("f",10,num_question)
+def typeg():
+    if typed_answer == True:
+        store_letter("g",16,num_question)
+def typeh():
+    if typed_answer == True:
+        store_letter("h",16,num_question)
+def typej():
+    if typed_answer == True:
+        store_letter("j",10,num_question)
+def typek():
+    if typed_answer == True:
+        store_letter("k",16,num_question)
+def typel():
+    if typed_answer == True:
+        store_letter("l",8,num_question)
+def typez():
+    if typed_answer == True:
+        store_letter("z",16,num_question)
+def typex():
+    if typed_answer == True:
+        store_letter("x",16,num_question)
+def typec():
+    if typed_answer == True:
+        store_letter("c",16,num_question)
+def typev():
+    if typed_answer == True:
+        store_letter("v",16,num_question)
+def typeb():
+    if typed_answer == True:
+        store_letter("b",16,num_question)
+def typen():
+    if typed_answer == True:
+        store_letter("n",16,num_question)
+def typem():
+    if typed_answer == True:
+        store_letter("m",20,num_question)
+def type_0():
+    if typed_answer == True:
+        store_letter(" ",16,num_question)
+
+def type1():
+    global number_answer
+    if number_answer == True:
+        check_answerN(num_question, 1)
+def type2():
+    global number_answer
+    if number_answer == True:
+        check_answerN(num_question, 2)
+def type3():
+    global number_answer
+    if number_answer == True:
+        check_answerN(num_question, 3)
+def type4():
+    global number_answer
+    if number_answer == True:
+        check_answerN(num_question, 4)
+
+#################################################################
+# less gooo
+
+
+
+
+
+
+
+
+
+
+#################################################################
+# input check
+
+
+wn.onkeypress(typeq, "q")
+wn.onkeypress(typew, "w")
+wn.onkeypress(typee, "e")
+wn.onkeypress(typeR, 'r')
+wn.onkeypress(typet, 't')
+wn.onkeypress(typey, 'y')
+wn.onkeypress(typeu, 'u')
+wn.onkeypress(typei, 'i')
+wn.onkeypress(typeo, 'o')
+wn.onkeypress(typep, 'p')
+wn.onkeypress(typea, 'a')
+wn.onkeypress(types, 's')
+wn.onkeypress(typed, 'd')
+wn.onkeypress(typef, 'f')
+wn.onkeypress(typeg, 'g')
+wn.onkeypress(typeh, 'h')
+wn.onkeypress(typej, 'j')
+wn.onkeypress(typek, 'k')
+wn.onkeypress(typel, 'l')
+wn.onkeypress(typez, 'z')
+wn.onkeypress(typex, 'x')
+wn.onkeypress(typec, 'c')
+wn.onkeypress(typev, 'v')
+wn.onkeypress(typeb, 'b')
+wn.onkeypress(typen, 'n')
+wn.onkeypress(typem, 'm')
+wn.onkeypress(type_0, "space")
+
+wn.onkeypress(type1, "1")
+wn.onkeypress(type2, '2')
+wn.onkeypress(type3, '3')
+wn.onkeypress(type4, '4')
+
+
+
+wn.listen()
+wn.mainloop()
