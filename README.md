@@ -1,3 +1,5 @@
+Hello, I'm Aidan. I am a CS Major at SMC and this is my coding portfolio. This is to demonstrate my coding ability and my ability to solve problems and craft my own systems to further development and solutions for real world problems. Not everything I have done is here, but these are the projects I'm proud of. I believe I can utilize my creativity and problem solving skills to find elegant solutions to any problem I come across. 
+
 This repository contains some key example files from my academic journey in coding. 
 
 This repository includes:
